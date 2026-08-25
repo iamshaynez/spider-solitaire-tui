@@ -1,0 +1,21 @@
+{
+  "name": "spider-solitaire-tui",
+  "version": "1.0.0",
+  "description": "Spider Solitaire in your terminal — full mouse + keyboard support",
+  "license": "MIT",
+  "bin": {
+    "spider": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module",
+  "dependencies": {
+    "ink": "^7.1.1",
+    "react": "^19.2.8"
+  }
+}

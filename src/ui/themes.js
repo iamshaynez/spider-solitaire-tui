@@ -1,0 +1,107 @@
+'use strict';
+
+import { rankLabel, suitOf } from '../game/cards.js';
+
+/**
+ * 主题: 深色 / 浅色 / 单色。
+ * 颜色值都是 Ink(<Text>) 支持的 chalk 颜色名。
+ */
+export const THEMES = {
+  dark: {
+    name: 'dark',
+    label: 'Dark',
+    title: 'cyan',
+    text: 'white',
+    dim: 'gray',
+    accent: 'cyan',
+    ok: 'green',
+    err: 'red',
+    warn: 'yellow',
+    headerBorder: 'cyan',
+    cardFaceBg: 'gray',
+    cardFaceBorder: 'cyan',
+    cardBackBg: 'blue',
+    cardBackFg: 'cyan',
+    cardBackBorder: 'blue',
+    emptyBorder: 'gray',
+    emptyFill: 'gray',
+    selectedBg: 'yellow',
+    selectedFg: 'black',
+    hoverBg: 'blue',
+    flashOkBg: 'green',
+    flashErrBg: 'red',
+    stockBg: 'blue',
+    stockFg: 'white',
+    stockBorder: 'blue',
+    foundationBorder: 'green',
+    suit: { 0: 'white', 1: 'red', 2: 'magenta', 3: 'cyan' },
+    mono: false,
+  },
+  light: {
+    name: 'light',
+    label: 'Light',
+    title: 'blue',
+    text: 'blue',
+    dim: 'blue',
+    accent: 'blue',
+    ok: 'green',
+    err: 'red',
+    warn: 'blue',
+    headerBorder: 'blue',
+    cardFaceBg: 'white',
+    cardFaceBorder: 'blue',
+    cardBackBg: 'gray',
+    cardBackFg: 'blue',
+    cardBackBorder: 'gray',
+    emptyBorder: 'blue',
+    emptyFill: 'blue',
+    selectedBg: 'yellow',
+    selectedFg: 'blue',
+    hoverBg: 'white',
+    flashOkBg: 'green',
+    flashErrBg: 'red',
+    stockBg: 'gray',
+    stockFg: 'white',
+    stockBorder: 'gray',
+    foundationBorder: 'green',
+    suit: { 0: 'black', 1: 'red', 2: 'red', 3: 'black' },
+    mono: false,
+  },
+  mono: {
+    name: 'mono',
+    label: 'Mono',
+    title: 'white',
+    text: 'white',
+    dim: 'gray',
+    accent: 'white',
+    ok: 'white',
+    err: 'white',
+    warn: 'white',
+    headerBorder: 'white',
+    cardFaceBg: 'gray',
+    cardFaceBorder: 'white',
+    cardBackBg: 'black',
+    cardBackFg: 'gray',
+    cardBackBorder: 'gray',
+    emptyBorder: 'gray',
+    emptyFill: 'gray',
+    selectedBg: 'white',
+    selectedFg: 'black',
+    hoverBg: 'black',
+    flashOkBg: 'white',
+    flashErrBg: 'white',
+    stockBg: 'black',
+    stockFg: 'gray',
+    stockBorder: 'gray',
+    foundationBorder: 'white',
+    suit: { 0: 'white', 1: 'white', 2: 'white', 3: 'white' },
+    mono: true,
+  },
+};
+
+export const THEME_NAMES = Object.keys(THEMES);
+
+/** 单张牌的显示标签, 如 "A♠" / "10♥" */
+export function cardLabel(card) {
+  return rankLabel(card.rank) + suitOf(card.suit).glyph;
+}
